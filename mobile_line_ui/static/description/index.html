@@ -1,0 +1,49 @@
+<section class="oe_container" style="padding: 28px 0 12px;">
+  <div class="oe_row oe_spaced" style="text-align: center;">
+    <h2 class="oe_slogan" style="margin-bottom: 10px;">Mobile Line UI</h2>
+    <p class="oe_mt16" style="max-width: 900px; margin: 0 auto; font-size: 15px; line-height: 1.55;">
+      A cleaner mobile experience for editing <strong>sales order lines</strong> and
+      <strong>purchase order lines</strong> in Odoo 18: bottom-sheet style dialogs, card-style fields,
+      clearer typography, and stronger emphasis on quantity and unit price. Your standard Odoo
+      models and workflows stay unchanged—only the presentation on small screens is improved.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container" style="padding: 12px 0 24px;">
+  <div class="oe_row oe_spaced" style="text-align: center;">
+    <h3 style="margin-bottom: 8px;">Before &amp; after</h3>
+    <p style="margin-top: 0; max-width: 820px; margin-left: auto; margin-right: auto;">
+      Same standard Odoo form, upgraded layout for small screens: easier scanning, less visual noise,
+      and faster taps on the fields your team uses every day.
+    </p>
+    <img src="Theme.png" alt="Mobile Line UI — before and after"
+      style="width: 100%; max-width: 1100px; border-radius: 12px; border: 1px solid #e8e4ec; box-shadow: 0 4px 24px rgba(113, 75, 103, 0.12);" />
+  </div>
+</section>
+
+<section class="oe_container" style="padding: 8px 0 20px;">
+  <div class="oe_row oe_spaced">
+    <h3 style="text-align: center; margin-bottom: 16px;">Highlights</h3>
+    <div class="oe_span12" style="max-width: 880px; margin: 0 auto;">
+      <ul style="line-height: 1.75; font-size: 15px; padding-left: 1.25rem;">
+        <li><strong>Modern look</strong> — brand-aligned purple theme, rounded cards, subtle shadows.</li>
+        <li><strong>Readable layout</strong> — one field per card on mobile; labels and values are easy to scan.</li>
+        <li><strong>Important fields first</strong> — quantity and unit price stand out where it matters.</li>
+        <li><strong>Sale &amp; purchase</strong> — same styling for embedded line forms on quotations/orders and RFQs/purchase orders.</li>
+        <li><strong>Lightweight</strong> — inherits standard views only; no new models, safe to uninstall.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container" style="padding: 8px 0 32px;">
+  <div class="oe_row oe_spaced" style="text-align: center;">
+    <h3 style="margin-bottom: 8px;">Technical scope</h3>
+    <p style="margin-top: 0; max-width: 820px; margin-left: auto; margin-right: auto;">
+      Module technical name: <code>mobile_line_ui</code>.
+      Dependencies: <code>sale_management</code>, <code>purchase</code>.
+      Assets: SCSS on <code>web.assets_backend</code> scoped to line dialogs (sale line vs purchase line detected via field names).
+    </p>
+  </div>
+</section>

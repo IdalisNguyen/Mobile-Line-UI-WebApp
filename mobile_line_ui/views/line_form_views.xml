@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        CSS classes on the outer group (Odoo 18 does not copy attributes from the arch <form> node).
+        SCSS scopes dialogs with :has([name="product_uom_qty"]) for SO or :has([name="product_qty"]) for PO.
+    -->
+    <record id="view_sale_order_form_mobile_line_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.mobile.line.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/form/group[1]" position="attributes">
+                <!-- <attribute name="class" add="o_mobile_line_form o_mobile_num_group" separator=" "/> -->
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_purchase_order_form_mobile_line_inherit" model="ir.ui.view">
+        <field name="name">purchase.order.form.mobile.line.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/form/group[1]" position="attributes">
+                <attribute name="class" add="o_mobile_line_form o_mobile_num_group" separator=" "/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

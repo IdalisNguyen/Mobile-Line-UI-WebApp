@@ -1,0 +1,346 @@
+// ============================================================
+//  mobile_line.scss  |  Odoo 18  |  Sale & Purchase line forms
+// ============================================================
+// Embedded sale/purchase line forms: .o_wrap_field + .o_cell (InnerGroup).
+
+$brand:        #714B67;
+$brand-light:  #F3ECF1;
+$brand-mid:    #9B6E8C;
+$surface-bg:   #F2F0F5;
+$card-bg:      #ffffff;
+$border:       rgba(113, 75, 103, 0.14);
+$border-focus: rgba(113, 75, 103, 0.45);
+$text-primary: #1a1a1a;
+$text-label:   #8a7f8d;
+$text-muted:   #aaa;
+
+// SO: product_uom_qty + price_unit | PO: product_qty + price_unit (exclude forms that also have product_uom_qty)
+$mobile-line-form-root: '.modal-body .o_form_renderer:has(.o_field_widget[name="price_unit"]):has(.o_field_widget[name="product_uom_qty"]), .modal-body .o_form_renderer:has(.o_field_widget[name="price_unit"]):has(.o_field_widget[name="product_qty"]):not(:has(.o_field_widget[name="product_uom_qty"]))';
+
+@mixin mobile-line-input-surface {
+    border: 1px solid rgba(113, 75, 103, 0.18) !important;
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+    background: #f8f6fa !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+
+    &:focus {
+        outline: none !important;
+        border-color: $border-focus !important;
+        background: #fff !important;
+        box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.1);
+    }
+}
+
+@media (max-width: 767px) {
+
+    .o_dialog {
+        .modal-dialog {
+            margin: 0 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            top: auto !important;
+        }
+        .modal-content {
+            border-radius: 20px 20px 0 0 !important;
+            border: none !important;
+            max-height: 95dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 -4px 32px rgba(113, 75, 103, 0.15);
+        }
+
+        .modal-header {
+            background: $brand;
+            border-radius: 20px 20px 0 0;
+            padding: 16px 18px 14px;
+            flex-shrink: 0;
+            position: relative;
+
+            &::before {
+                content: '';
+                display: block;
+                width: 36px;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.35);
+                border-radius: 2px;
+                position: absolute;
+                top: 8px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .modal-title {
+                color: #fff;
+                font-size: 16px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+            }
+            .btn-close {
+                filter: invert(1);
+                opacity: 0.65;
+                &:hover { opacity: 1; }
+            }
+        }
+
+        .modal-body {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            background: $surface-bg;
+            padding: 16px 12px 8px;
+            flex: 1;
+            scrollbar-width: none;
+            &::-webkit-scrollbar { display: none; }
+        }
+
+        .modal-footer {
+            flex-shrink: 0;
+            background: $card-bg;
+            border-top: 1px solid rgba(113, 75, 103, 0.08);
+            padding: 12px 14px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            > div { display: flex; gap: 8px; width: 100%; }
+
+            .btn {
+                flex: 1;
+                height: 46px;
+                border-radius: 12px;
+                font-size: 14px;
+                font-weight: 600;
+                letter-spacing: 0.01em;
+                transition: transform 0.1s;
+                &:active { transform: scale(0.97); }
+            }
+            .btn-primary {
+                background: $brand !important;
+                border-color: $brand !important;
+                color: #fff;
+            }
+            .btn-secondary {
+                background: $brand-light !important;
+                border-color: transparent !important;
+                color: $brand !important;
+            }
+            .btn-link,
+            button[name="discard"] {
+                flex: none;
+                width: 100%;
+                height: 34px;
+                background: transparent !important;
+                border: none !important;
+                color: $text-muted;
+                font-size: 13px;
+            }
+        }
+    }
+
+    .o_mobile_line_form.o_group.row {
+        flex-direction: column !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        gap: 12px;
+
+        > [class*="col"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+    }
+
+    #{$mobile-line-form-root} {
+        padding-bottom: 8px;
+
+        .o_inner_group {
+            grid-template-columns: 1fr !important;
+            row-gap: 10px !important;
+            column-gap: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+        .o_wrap_field {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            background: $card-bg;
+            border: 1px solid $border;
+            border-radius: 14px;
+            padding: 12px 14px !important;
+            margin-bottom: 0 !important;
+            gap: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+            &:focus-within {
+                border-color: $border-focus;
+                box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.08), 0 2px 8px rgba(0, 0, 0, 0.06);
+            }
+        }
+
+        .o_wrap_field .o_cell.o_wrap_label {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+
+            label,
+            .o_form_label {
+                font-size: 10px !important;
+                font-weight: 700 !important;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: $text-label !important;
+                margin: 0 !important;
+            }
+        }
+
+        .o_wrap_field .o_cell:not(.o_wrap_label) {
+            padding: 0 !important;
+            min-width: 0;
+            width: 100% !important;
+        }
+
+        .o_field_widget input.o_input,
+        .o_field_widget select.o_input,
+        .o_field_widget textarea.o_input {
+            @include mobile-line-input-surface;
+            font-size: 16px;
+            font-weight: 500;
+            color: $text-primary;
+            width: 100%;
+
+            &::placeholder {
+                color: $text-muted;
+            }
+        }
+
+        .o_field_many2one,
+        .o_field_many2one_barcode {
+            border: 1px solid rgba(113, 75, 103, 0.18);
+            border-radius: 10px;
+            background: #f8f6fa;
+            padding: 4px 4px 4px 8px;
+            transition: border-color 0.15s, box-shadow 0.15s;
+
+            &:focus-within {
+                border-color: $border-focus;
+                background: #fff;
+                box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.1);
+            }
+
+            .o_input {
+                border: none !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                padding: 8px 6px !important;
+            }
+        }
+
+        .o_field_many2one .o_input,
+        .o_field_many2one_barcode .o_input {
+            font-size: 16px !important;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .o_row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: 100%;
+
+            .o_field_widget { flex: 1; min-width: 0; }
+        }
+
+        .o_wrap_field:has(.o_field_widget[name="price_unit"]) {
+            background: $brand-light;
+            border-color: rgba(113, 75, 103, 0.22);
+
+            .o_wrap_label label,
+            .o_wrap_label .o_form_label {
+                color: $brand-mid !important;
+            }
+
+            input.o_input {
+                font-size: 20px !important;
+                font-weight: 700 !important;
+                color: $brand !important;
+            }
+        }
+
+        .o_wrap_field:has(.o_field_widget[name="product_uom_qty"]) input.o_input,
+        .o_wrap_field:has(.o_field_widget[name="product_qty"]) input.o_input {
+            font-size: 18px !important;
+            font-weight: 600 !important;
+        }
+
+        .o_field_many2many_tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 28px;
+
+            .badge {
+                background: $brand-light !important;
+                color: $brand !important;
+                border: 1px solid rgba(113, 75, 103, 0.2) !important;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 600;
+                padding: 5px 12px;
+            }
+        }
+
+        .o_field_analytic_distribution .o_tag {
+            background: $brand-light;
+            color: $brand;
+            border-radius: 8px;
+            font-size: 12px;
+            padding: 3px 8px;
+        }
+
+        > .o_field_widget[name="name"] {
+            background: $card-bg;
+            border: 1px dashed rgba(113, 75, 103, 0.25);
+            border-radius: 14px;
+            padding: 12px 14px !important;
+            margin-top: 8px;
+            margin-bottom: 10px;
+
+            textarea.o_input {
+                min-height: 72px;
+                font-size: 14px;
+                line-height: 1.5;
+            }
+        }
+
+        > .o_form_label,
+        > label.o_form_label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: $brand;
+            margin: 14px 4px 6px;
+        }
+
+        div[name="invoice_lines"] {
+            background: $card-bg;
+            border: 1px solid $border;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 4px;
+        }
+    }
+
+}
