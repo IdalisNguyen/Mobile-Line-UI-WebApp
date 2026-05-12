@@ -16,7 +16,7 @@ and visual emphasis on key numeric fields—without replacing Odoo’s standard 
     'author': "Idalis Nguyen",
     'website': 'https://www.odoo.com/apps',
     'license': 'LGPL-3',
-    'price': 29.0,
+    'price': 10.0,
     'currency': 'USD',
     'images': [
         'static/description/Theme.png',
